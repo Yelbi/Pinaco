@@ -20,6 +20,6 @@ class MediaUtils {
   }
 
   static String formatResolution(int width, int height) {
-    return '${width}×$height';
+    return '$width×$height';
   }
 }

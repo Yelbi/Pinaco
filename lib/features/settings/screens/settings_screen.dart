@@ -100,16 +100,21 @@ class SettingsScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => SimpleDialog(
         title: const Text('Tema'),
-        children: ThemeMode.values
-            .map(
-              (mode) => RadioListTile<ThemeMode>(
-                title: Text(_themeModeLabel(mode)),
-                value: mode,
-                groupValue: current,
-                onChanged: (v) => Navigator.pop(ctx, v),
-              ),
-            )
-            .toList(),
+        children: [
+          RadioGroup<ThemeMode>(
+            groupValue: current,
+            onChanged: (v) { if (v != null) Navigator.pop(ctx, v); },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: ThemeMode.values
+                  .map((mode) => RadioListTile<ThemeMode>(
+                        title: Text(_themeModeLabel(mode)),
+                        value: mode,
+                      ))
+                  .toList(),
+            ),
+          ),
+        ],
       ),
     );
     if (selected != null) {
@@ -126,16 +131,21 @@ class SettingsScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => SimpleDialog(
         title: const Text('Ordenar por'),
-        children: MediaSortOrder.values
-            .map(
-              (order) => RadioListTile<MediaSortOrder>(
-                title: Text(order.label),
-                value: order,
-                groupValue: current,
-                onChanged: (v) => Navigator.pop(ctx, v),
-              ),
-            )
-            .toList(),
+        children: [
+          RadioGroup<MediaSortOrder>(
+            groupValue: current,
+            onChanged: (v) { if (v != null) Navigator.pop(ctx, v); },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: MediaSortOrder.values
+                  .map((order) => RadioListTile<MediaSortOrder>(
+                        title: Text(order.label),
+                        value: order,
+                      ))
+                  .toList(),
+            ),
+          ),
+        ],
       ),
     );
     if (selected != null) {

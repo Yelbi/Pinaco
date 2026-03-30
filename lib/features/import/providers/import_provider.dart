@@ -55,7 +55,7 @@ class ImportNotifier extends StateNotifier<ImportState> {
         final destPath = await _fileService.copyToPrivateStorage(file.path);
         final width = asset.width;
         final height = asset.height;
-        final capturedAt = asset.createDateTime ?? DateTime.now();
+        final capturedAt = asset.createDateTime;
         final duration = asset.type == AssetType.video
             ? Duration(seconds: asset.duration)
             : null;
